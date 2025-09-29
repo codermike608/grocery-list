@@ -1,0 +1,225 @@
+@charset "utf-8";
+
+*:where(:not(html, iframe, canvas, img, svg, video, audio):not(svg *, symbol *)) {
+  all: unset;
+  display: revert;
+}
+
+/* Preferred box-sizing value */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Reapply the pointer cursor for anchor tags */
+a,
+button {
+  cursor: revert;
+}
+
+/* Remove list styles (bullets/numbers) */
+ol,
+ul,
+menu {
+  list-style: none;
+}
+
+/* For images to not be able to exceed their container */
+img {
+  max-inline-size: 100%;
+  max-block-size: 100%;
+}
+
+/* removes spacing between cells in tables */
+table {
+  border-collapse: collapse;
+}
+
+/* Safari - solving issue when using user-select:none on the <body> text input doesn't working */
+input,
+textarea {
+  -webkit-user-select: auto;
+}
+
+/* revert the 'white-space' property for textarea elements on Safari */
+textarea {
+  white-space: revert;
+}
+
+/* minimum style to allow to style meter element */
+meter {
+  -webkit-appearance: revert;
+  appearance: revert;
+}
+
+/* preformatted text - use only for this feature */
+:where(pre) {
+  all: revert;
+}
+
+/* reset default text opacity of input placeholder */
+::placeholder {
+  color: unset;
+}
+
+/* remove default dot (•) sign */
+::marker {
+  content: initial;
+}
+
+/* fix the feature of 'hidden' attribute.
+   display:revert; revert to element instead of attribute */
+:where([hidden]) {
+  display: none;
+}
+
+/* revert for bug in Chromium browsers
+   - fix for the content editable attribute will work properly.
+   - webkit-user-select: auto; added for Safari in case of using user-select:none on wrapper element */
+:where([contenteditable]:not([contenteditable="false"])) {
+  -moz-user-modify: read-write;
+  -webkit-user-modify: read-write;
+  overflow-wrap: break-word;
+  -webkit-line-break: after-white-space;
+  -webkit-user-select: auto;
+}
+
+/* apply back the draggable feature - exist only in Chromium and Safari */
+:where([draggable="true"]) {
+  -webkit-user-drag: element;
+}
+
+/* Revert Modal native behavior */
+:where(dialog:modal) {
+  all: revert;
+}
+
+:root {
+  --main-bg-color: #FAF4D6;
+  --main-accent-color: #585A2B;
+  --main-text-color: #000;
+  --secondary-bg-color: #F4E69F;
+  --accent-color-hover: #898d43;
+}
+
+body {
+  background-color: var(--main-bg-color);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+  font-size: 1.1rem;
+  color: var(--main-text-color);
+}
+
+.wrapper {
+  max-width: 75vw;
+  padding: 1rem;
+  border: 2px solid var(--main-accent-color);
+  border-radius: 1rem;
+  background-color: var(--secondary-bg-color);
+  display: grid;
+  grid-template: 1fr 2fr 10vh / repeat(2, 1fr);
+  column-gap: 0.8rem;
+}
+
+.main-info {
+  grid-area: 1 / 1 / span 1 / span 2;
+}
+
+h1 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--main-accent-color);
+  grid-column: 1 / 3;
+  text-align: center;
+  padding: 1rem;
+  border-block-end: 2px solid var(--main-accent-color);
+}
+
+.main-info p {
+  font-size: 0.85rem;
+  padding: 0.5rem;
+}
+
+.main-info span {
+  font-weight: bold;
+}
+
+.add-item-section {
+  grid-area: 2 / 1 / 3 / 2;
+  margin-block-start: 0.5rem;
+  border-inline-end: 2px solid var(--main-accent-color);
+}
+
+input[type=text] {
+  max-width: 60%;
+  border: 2px solid var(--main-accent-color);
+  border-radius: 1rem;
+  padding: 0.3rem;
+  margin-inline-end: 0.5rem;
+}
+
+input[type=text]:focus {
+  border: 2px solid var(--accent-color-hover);
+}
+
+.add-item-btn {
+  max-width: 40%;
+  font-weight: bold;
+  font-size: 0.8rem;
+  background-color: var(--main-accent-color);
+  color: #fff;
+  padding: 0.5rem;
+  border-radius: 1rem;
+}
+
+.add-item-btn:hover {
+  background-color: var(--accent-color-hover);
+}
+
+.items-container {
+  grid-area: 2 / 2 / 4 / 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+}
+
+.grocery-items {
+  padding: 0.5rem;
+}
+
+::marker {
+  color: var(--main-accent-color);
+}
+
+.list-item {
+  list-style-type: disc;
+}
+
+.list-item-completed {
+  text-decoration: line-through;
+}
+
+.clear-items-btn, .save-items-btn {
+  border-inline-end: 2px solid var(--main-accent-color);
+  text-align: center;
+  background-color: var(--main-accent-color);
+  color: #fff;
+  border-radius: 1rem;
+}
+
+.clear-items-btn:hover, .save-items-btn:hover {
+  background-color: var(--accent-color-hover);
+}
+
+.clear-items-btn {
+  margin-inline-end: 1.5vw;
+}
+
+.save-items-btn {
+  height: 10vh;
+}
